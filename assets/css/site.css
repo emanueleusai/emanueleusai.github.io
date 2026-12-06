@@ -323,7 +323,7 @@ a.card:hover .card__more { color: var(--link-hover); }
 .talk-feature-wrap { margin-top: 20px; }
 /* Featured talk: a wide card linking to a talk's slides (thumbnail beside the text) */
 .talk-feature { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 24px; align-items: stretch; padding: 0; overflow: hidden; }
-.talk-feature .card__media { margin: 0; border-radius: 0; aspect-ratio: auto; min-height: 100%; min-width: 0; background: #fff; display: flex; align-items: center; }
+.talk-feature .card__media { margin: 0; border-radius: 0; aspect-ratio: auto; min-height: 100%; min-width: 0; background: #04060b; display: flex; align-items: center; }
 .talk-feature .card__media img { height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
 .talk-feature__body { padding: 22px 24px 22px 0; display: flex; flex-direction: column; }
 .talk-feature__body > :last-child { margin-bottom: 0; }
@@ -613,6 +613,7 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.025); }
 .join-gallery__item { flex: 1.3333 1 0; min-width: 0; }
 .join-gallery__item--wide { flex-grow: 1.5; }
 .join-gallery__item--portrait { flex-grow: 0.75; }
+.join-gallery__item--square { flex-grow: 1; }
 .join-gallery__item--pano { flex-grow: 1.6842; }
 @media (max-width: 640px) {
   .join-gallery__row { flex-direction: column; }
