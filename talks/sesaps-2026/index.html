@@ -41,6 +41,7 @@
     b.setAttribute('aria-label', dark ? 'Switch to the light look' : 'Switch to the dark look');
   };
   sync();
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   b.addEventListener('click', () => { if (window.deck) window.deck.triggerKey(84); setTimeout(sync, 50); b.blur(); });
   document.addEventListener('keydown', e => { if (e.key === 't' || e.key === 'T') setTimeout(sync, 50); });
 })();
