@@ -25,6 +25,27 @@
 <div class="deck-footer">Emanuele Usai · The University of Alabama · SESAPS 2026</div>
 <p class="web-note">Arrow keys, space or swipe: next step · F: full screen · T: light look · <a href="../../">emanueleusai.com</a></p>
 
+<button class="theme-toggle" type="button"></button>
+<style>
+  .theme-toggle { position: fixed; right: 96px; bottom: 10px; z-index: 40; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-strong, rgba(127,127,127,.4)); background: var(--panel, rgba(127,127,127,.12)); color: var(--text, inherit); font: 500 13px/1.2 var(--font-mono, ui-monospace, monospace); letter-spacing: .03em; cursor: pointer; backdrop-filter: blur(6px); }
+  .theme-toggle:hover { border-color: var(--track, #ffd23f); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--track, #ffd23f); outline-offset: 2px; }
+  @media print { .theme-toggle { display: none; } }
+</style>
+<script>
+(() => {
+  const b = document.querySelector('.theme-toggle');
+  const sync = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    b.textContent = dark ? '\u2600 Light look' : '\u263E Dark look';
+    b.setAttribute('aria-label', dark ? 'Switch to the light look' : 'Switch to the dark look');
+  };
+  sync();
+  b.addEventListener('click', () => { if (window.deck) window.deck.triggerKey(84); setTimeout(sync, 50); b.blur(); });
+  document.addEventListener('keydown', e => { if (e.key === 't' || e.key === 'T') setTimeout(sync, 50); });
+})();
+</script>
+
 <div class="reveal">
 <div class="slides">
 
