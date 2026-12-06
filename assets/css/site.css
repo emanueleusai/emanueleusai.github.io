@@ -320,6 +320,20 @@ a.card:hover .card__more { color: var(--link-hover); }
 .card--ecal { border-top: 2px solid var(--ecal); }
 .card--hcal { border-top: 2px solid var(--hcal); }
 
+.talk-feature-wrap { margin-top: 20px; }
+/* Featured talk: a wide card linking to a talk's slides (thumbnail beside the text) */
+.talk-feature { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 24px; align-items: stretch; padding: 0; overflow: hidden; }
+.talk-feature .card__media { margin: 0; border-radius: 0; aspect-ratio: auto; min-height: 100%; min-width: 0; background: #fff; display: flex; align-items: center; }
+.talk-feature .card__media img { height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+.talk-feature__body { padding: 22px 24px 22px 0; display: flex; flex-direction: column; }
+.talk-feature__body > :last-child { margin-bottom: 0; }
+.talk-feature .card__title { font-size: 1.3rem; }
+@media (max-width: 720px) {
+  .talk-feature { grid-template-columns: 1fr; gap: 0; }
+  .talk-feature .card__media { min-height: 0; }
+  .talk-feature__body { padding: 20px 22px 22px; }
+}
+
 /* Arrow link */
 .link-arrow { font-weight: 500; white-space: nowrap; }
 .link-arrow::after { content: " →"; transition: margin 0.2s; }
