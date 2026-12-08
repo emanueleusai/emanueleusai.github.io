@@ -42,7 +42,6 @@ const HIT_GROW = 0.55;            // energy deposits grow out of their inner fac
 const ELECTRON_START = 1.95;      // the two reconstructed electrons are drawn last, faster
 const ELECTRON_SPEED = 5.5;
 const REPLAY_END = 3.2;           // everything is idle after this
-const START_DELAY = 0.3;          // s: pause after the tracks load before the first replay starts
 const LOOP_DIP = 0.6;             // s: the dip to dark through which a view enters or loops
 const FINAL = 1e4;                // "replay finished" clock value
 
@@ -977,8 +976,7 @@ export async function initScene({ canvas, reducedMotion = false, initialView = '
     }
   }).catch(err => warn('event tracks unavailable', err)).finally(() => {
     tracksLoading = false;
-    // The first replay waits a moment, so it has not already begun by the time the page appears.
-    if (pendingReplay) setTimeout(() => { if (pendingReplay) replay(); }, START_DELAY * 1000);
+    if (pendingReplay) replay();
   });
 
   load('GsfElectrons_V2.glb').then(gltf => {
